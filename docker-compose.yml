@@ -1,0 +1,21 @@
+name: hamro-mall
+services:
+  hamro-mall-admin-service:
+    container_name: hamro-mall-sa
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Build-time environment variables
+        - VITE_BASE_API=${VITE_BASE_API}
+    env_file:
+      - .env
+    ports:
+      - "3001:80"
+    networks:
+      - hamro-mall-network
+    restart: unless-stopped
+
+networks:
+  hamro-mall-network:
+    external: true
