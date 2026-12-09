@@ -40,7 +40,6 @@ const useGetHomeSection = () => {
     queryFn: async () => {
       try {
         const response = await axiosInstance.get(END_POINT.CMS.HOME_SECTION)
-        console.log("🚀 ~ response.data:", response.data)
         return response.data
       } catch (err) {
         const status = (err as IApiErrorResponse)?.response?.status

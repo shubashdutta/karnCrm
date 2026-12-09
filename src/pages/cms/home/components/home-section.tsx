@@ -121,7 +121,6 @@ export function HomeSectionForm() {
 
   const { data: cmsData, isLoading: isLoadingCms } =
     useGetCmsByPageType(selectedPageType)
-  console.log("🚀 ~ HomeSectionForm ~ cmsData:", cmsData)
 
   return (
     <div className="space-y-6">
