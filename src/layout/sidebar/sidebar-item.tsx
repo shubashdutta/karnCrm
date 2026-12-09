@@ -1,42 +1,42 @@
-import React, { useState } from "react";
-import { NavLink, useNavigate, useLocation } from "react-router-dom";
-import { FiChevronRight, FiChevronDown } from "react-icons/fi";
-import type { SidebarItemData } from "./type";
-import { SidebarData } from "@/data";
+import React, { useState } from "react"
+import { NavLink, useNavigate, useLocation } from "react-router-dom"
+import { FiChevronRight, FiChevronDown } from "react-icons/fi"
+import type { SidebarItemData } from "./type"
+import { SidebarData } from "@/data"
 
 const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNavigate()
+  const location = useLocation()
 
-  const [openMenus, setOpenMenus] = useState<number[]>([]);
-  const [hoveredMenu, setHoveredMenu] = useState<number | null>(null);
+  const [openMenus, setOpenMenus] = useState<number[]>([])
+  const [hoveredMenu, setHoveredMenu] = useState<number | null>(null)
 
   const toggleMenu = (id: number) => {
     setOpenMenus((prev) =>
       prev.includes(id) ? prev.filter((menuId) => menuId !== id) : [...prev, id]
-    );
-  };
+    )
+  }
 
   const isParentActive = (item: SidebarItemData): boolean => {
     if (item.path && item.path !== "" && location.pathname === item.path)
-      return true;
+      return true
     if (item.children) {
       return item.children.some(
         (child) =>
           child.path && child.path !== "" && location.pathname === child.path
-      );
+      )
     }
-    return false;
-  };
+    return false
+  }
 
   const renderItem = (item: SidebarItemData) => {
-    const hasChildren = item.children && item.children.length > 0;
-    const isOpen = openMenus.includes(item.id);
-    const isHovered = hoveredMenu === item.id;
-    const active = isParentActive(item);
+    const hasChildren = item.children && item.children.length > 0
+    const isOpen = openMenus.includes(item.id)
+    const isHovered = hoveredMenu === item.id
+    const active = isParentActive(item)
 
     return (
-      <div key={item.id} className="space-y-1">
+      <div key={item.id} className="no-scrollbar space-y-1">
         <div
           className="relative flex items-center"
           onMouseEnter={() => setHoveredMenu(item.id)}
@@ -45,15 +45,14 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
           {hasChildren ? (
             <div
               onClick={() => {
-                if (item.path) navigate(item.path);
-                toggleMenu(item.id);
+                if (item.path) navigate(item.path)
+                toggleMenu(item.id)
               }}
-              className={`group flex h-11 w-full cursor-pointer items-center rounded-lg px-3 transition-all duration-200
-                ${active ? "bg-primary-500 text-white" : "text-tertiary-300 hover:bg-muted hover:text-tertiary-100"}
-                ${!sidebarExpanded ? "justify-center" : ""}`}
+              className={`group flex h-11 w-full cursor-pointer items-center rounded-lg px-3 transition-all duration-200 ${active ? "bg-primary-500 text-white" : "text-tertiary-300 hover:bg-muted hover:text-tertiary-100"} ${!sidebarExpanded ? "justify-center" : ""}`}
             >
               {React.cloneElement(item.icon, {
-                className: "h-[18px] w-[18px] shrink-0 transition-all duration-200",
+                className:
+                  "h-[18px] w-[18px] shrink-0 transition-all duration-200",
               })}
               {sidebarExpanded && (
                 <>
@@ -75,13 +74,12 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
               to={item.path || "/"}
               onClick={() => setOpenMenus([])}
               className={({ isActive }) =>
-                `group flex h-11 w-full items-center rounded-lg px-3 transition-all duration-200
-                 ${isActive ? "bg-primary-500 text-white" : "text-tertiary-300 hover:bg-muted hover:text-tertiary-100"}
-                 ${!sidebarExpanded ? "justify-center" : ""}`
+                `group flex h-11 w-full items-center rounded-lg px-3 transition-all duration-200 ${isActive ? "bg-primary-500 text-white" : "text-tertiary-300 hover:bg-muted hover:text-tertiary-100"} ${!sidebarExpanded ? "justify-center" : ""}`
               }
             >
               {React.cloneElement(item.icon, {
-                className: "h-[18px] w-[18px] shrink-0 transition-all duration-200",
+                className:
+                  "h-[18px] w-[18px] shrink-0 transition-all duration-200",
               })}
               {sidebarExpanded && (
                 <span className="ml-3 truncate text-[13.5px] font-normal">
@@ -93,7 +91,7 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
 
           {!sidebarExpanded && hasChildren && isHovered && (
             <div
-              className="absolute top-0 left-full z-50 ml-1 min-w-50 animate-in rounded-lg border border-gray-200 bg-white py-2 shadow-lg fade-in slide-in-from-left-2 duration-200"
+              className="absolute top-0 left-full z-50 ml-1 min-w-50 animate-in rounded-lg border border-gray-200 bg-white py-2 shadow-lg duration-200 fade-in slide-in-from-left-2"
               onMouseEnter={() => setHoveredMenu(item.id)}
               onMouseLeave={() => setHoveredMenu(null)}
             >
@@ -102,17 +100,16 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
               </div>
               <div className="py-1">
                 {item.children!.map((child) => {
-                  const isChildActive = location.pathname === child.path;
+                  const isChildActive = location.pathname === child.path
                   return (
                     <NavLink
                       key={child.id}
                       to={child.path}
-                      className={`flex items-center px-4 py-2 transition-colors duration-200
-                        ${isChildActive ? "bg-primary-500 text-white" : "text-gray-700 hover:text-primary"}`}
+                      className={`flex items-center px-4 py-2 transition-colors duration-200 ${isChildActive ? "bg-primary-500 text-white" : "text-gray-700 hover:text-primary"}`}
                     >
                       <span className="text-sm">{child.title}</span>
                     </NavLink>
-                  );
+                  )
                 })}
               </div>
             </div>
@@ -126,8 +123,7 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
                 key={child.id}
                 to={child.path}
                 className={({ isActive }) =>
-                  `flex h-9 items-center rounded-md px-2 text-[13px] transition-all duration-200
-                   ${isActive ? "text-primary-500 font-medium" : "text-tertiary-300 hover:text-tertiary-100"}`
+                  `flex h-9 items-center rounded-md px-2 text-[13px] transition-all duration-200 ${isActive ? "font-medium text-primary-500" : "text-tertiary-300 hover:text-tertiary-100"}`
                 }
               >
                 {child.title}
@@ -136,8 +132,8 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
           </div>
         )}
       </div>
-    );
-  };
+    )
+  }
 
   return (
     <div className="space-y-6 px-3 py-5">
@@ -152,7 +148,7 @@ const SidebarItem = ({ sidebarExpanded }: { sidebarExpanded: boolean }) => {
         </div>
       ))}
     </div>
-  );
-};
+  )
+}
 
-export default SidebarItem;
+export default SidebarItem

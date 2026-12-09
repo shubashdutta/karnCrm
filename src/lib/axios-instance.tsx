@@ -9,7 +9,7 @@ import { clearAllCookies, getCookie, setCookie } from "@/utils"
 
 // Create an Axios instance with base URL and default headers
 const axiosInstance = axios.create({
-  baseURL: `${BASE_URL}/api/v1`,
+  baseURL: `${BASE_URL}/`,
   headers: {
     accept: "application/json",
   },

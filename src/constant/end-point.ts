@@ -123,7 +123,8 @@ const SUPPLIER_ENDPOINT = {
 }
 
 const CMS_ENDPOINT = {
-  HOME_SECTION: "/home",
+  // HOME_SECTION: "/home",
+  HOME_SECTION: "/cms/home",
   TESTIMONIAL: "/testimonial",
   FAQ: "/faq",
   CONTACT_US: "/contact-us",

@@ -49,7 +49,7 @@ const Header = ({ sidebarExpanded, onToggleSidebar }: HeaderProps) => {
       <div className="flex h-full items-center justify-between pr-8 pl-10">
         {/* Left */}
         <div className="flex items-center gap-3">
-          <span className="text-3xl font-bold text-primary-500">
+          <span className="text-xl font-bold text-primary-500">
             Karnali <span className="text-black">Mart</span>
           </span>
           <button

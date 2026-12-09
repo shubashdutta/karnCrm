@@ -59,6 +59,18 @@ export const SidebarData: SidebarSection[] = [
         path: PATH.product.category,
       },
       {
+        id: 24,
+        title: "Brands",
+        icon: <BadgeCheck />,
+        path: PATH.brands,
+      },
+      {
+        id: 23,
+        title: "Attributes",
+        icon: <TableProperties />,
+        path: PATH.attributes,
+      },
+      {
         id: 22,
         title: "Product Management",
         icon: <Box />,
@@ -72,18 +84,7 @@ export const SidebarData: SidebarSection[] = [
           },
         ],
       },
-      {
-        id: 23,
-        title: "Attributes",
-        icon: <TableProperties />,
-        path: PATH.attributes,
-      },
-      {
-        id: 24,
-        title: "Brands",
-        icon: <BadgeCheck />,
-        path: PATH.brands,
-      },
+
       {
         id: 25,
         title: "Warehouse",

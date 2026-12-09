@@ -51,14 +51,6 @@ export const CategoryForm = ({
       </TabsList>
 
       <TabsContent value="basic" className="space-y-4">
-        <InputAsyncSelect<CategoryFormSchemaType>
-          name="parentId"
-          title="Parent Category"
-          placeholder="Select category"
-          loadOptions={getCategoryLoadOptions}
-          disabled={lockParents}
-        />
-
         <InputField<CategoryFormSchemaType>
           name="name"
           label={"Name"}
@@ -91,6 +83,15 @@ export const CategoryForm = ({
             URL-friendly identifier, auto-generated from name, or edit manually
           </p>
         </div>
+
+        <InputAsyncSelect<CategoryFormSchemaType>
+          name="parentId"
+          title="Parent Category"
+          placeholder="Select category"
+          loadOptions={getCategoryLoadOptions}
+          disabled={lockParents}
+          isRequired={false}
+        />
 
         <InputSelect<CategoryFormSchemaType>
           name="status"

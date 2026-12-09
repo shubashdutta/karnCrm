@@ -1,4 +1,4 @@
-import {  AuthLogo } from "@/assets/images"
+import { AuthLogo } from "@/assets/images"
 
 const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (

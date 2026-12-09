@@ -21,11 +21,11 @@ const Layout = () => {
       />
 
       <div className="flex flex-1 overflow-hidden">
-        <div className="sidebar-scroll h-full overflow-y-auto no-scrollbar">
+        <div className="sidebar-scroll no-scrollbar h-full overflow-y-auto">
           <Sidebar sidebarExpanded={sidebarExpanded} />
         </div>
 
-        <main className="mr-4 flex-1 overflow-auto rounded-t-3xl bg-[#F7F9FC] p-6">
+        <main className="mr-4 no-scrollbar flex-1 overflow-auto rounded-t-3xl bg-[#F7F9FC] p-6">
           <Outlet />
         </main>
       </div>
