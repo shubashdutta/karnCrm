@@ -95,7 +95,7 @@ export function mapProductToFormValues(
     const label = orderedAttrs.map((a) => a.attributeValue.value).join(" / ")
 
     const vendorListing = variant.vendorListings[0]
-    const stock = vendorListing?.stocks?.[0]?.quantity ?? 0
+    const stock = vendorListing?.stocks?.quantity ?? 0
 
     return {
       id,

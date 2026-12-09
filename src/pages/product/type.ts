@@ -39,7 +39,7 @@ export interface VendorListing {
   sku: string
   price: string
   comparePrice: string
-  stocks: Stock[]
+  stocks: any
 }
 
 export interface Stock {
