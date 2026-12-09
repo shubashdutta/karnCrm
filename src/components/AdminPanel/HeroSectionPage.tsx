@@ -29,7 +29,7 @@ export default function HomeSectionTable({
   isLoading = false,
   onEdit,
   onPreview,
-  onDelete,
+  // onDelete,
 }: HomeSectionTableProps) {
   if (isLoading) {
     return (

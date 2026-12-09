@@ -34,6 +34,7 @@ export const buildProductPayload = (
             alertStock: data.lowStockAlert,
           },
         ]
+  console.log("🚀 ~ buildProductPayload ~ sourceVariants:", sourceVariants)
 
   return {
     categoryId: data.categoryId,
@@ -59,7 +60,7 @@ export const buildProductPayload = (
         price: variant.price,
         comparePrice: variant.price,
       },
-      stocks: [{ quantity: variant.stock, reservedQuantity: 0 }],
+      stock: { quantity: variant.stock, reservedQuantity: 0 },
     })),
   }
 }

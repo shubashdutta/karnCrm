@@ -119,8 +119,8 @@ export function HomeSectionForm() {
     name: "CMS_PAGE_TYPE" as never,
   }) as string | undefined
 
-  const { data: cmsData, isLoading: isLoadingCms } =
-    useGetCmsByPageType(selectedPageType)
+  // const { data: cmsData, isLoading: isLoadingCms } =
+  //   useGetCmsByPageType(selectedPageType)
 
   return (
     <div className="space-y-6">

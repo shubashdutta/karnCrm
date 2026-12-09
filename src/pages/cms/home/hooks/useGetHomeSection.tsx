@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import axiosInstance from "@/lib/axios-instance"
-import type { IApiErrorResponse, IApiResponseType } from "@/lib/type"
+import type { IApiErrorResponse } from "@/lib/type"
 import { END_POINT } from "@/constant/end-point"
 import { KEYS } from "@/constant/keys"
 import type { IHomeRoot } from "../type"
