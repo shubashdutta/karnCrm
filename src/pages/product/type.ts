@@ -39,12 +39,14 @@ export interface VendorListing {
   sku: string
   price: string
   comparePrice: string
-  stocks: any
+  stocks: Stock[]
 }
 
 export interface Stock {
+  warehouseId?: string
   quantity: number
-  reservedQuantity: number
+  damagedQuantity?: number
+  reservedQuantity?: number
 }
 
 export type ProductStatusField = "isPublished" | "isFeatured" | "isTodaysDeal"

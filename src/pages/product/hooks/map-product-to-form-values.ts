@@ -12,7 +12,12 @@ interface ApiVendorListing {
   sku: string
   price: string
   comparePrice: string
-  stocks: { quantity: number; reservedQuantity: number }[]
+  stocks: {
+    warehouseId?: string
+    quantity: number
+    damagedQuantity?: number
+    reservedQuantity?: number
+  }[]
 }
 
 interface ApiProductVariant {
@@ -119,6 +124,11 @@ export function mapProductToFormValues(
     productImage: product.productImage,
     shortDescription: product.shortDescription,
     description: product.description,
+    warehouseId:
+      product.variants
+        .map((variant) => variant.vendorListings[0]?.stocks?.[0]?.warehouseId)
+        .find((warehouseId): warehouseId is string => Boolean(warehouseId)) ??
+      "",
 
     attributes: attributeIdOrder,
     hasVariants: product.hasVariants,

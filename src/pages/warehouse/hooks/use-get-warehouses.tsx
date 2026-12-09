@@ -23,7 +23,7 @@ const useGetWarehouses = () => {
     return response.data
   }
 
-  const { data, isLoading } = useQuery<
+  const { data, isLoading, error } = useQuery<
     IApiResponseType<IWarehouse[]>,
     IApiErrorResponse
   >({
@@ -34,6 +34,7 @@ const useGetWarehouses = () => {
   return {
     data: data?.data,
     isLoading,
+    error,
   }
 }
 

@@ -1,6 +1,9 @@
+import { useEffect } from "react"
+import { useFormContext } from "react-hook-form"
 import { InputField } from "@/components/extended-components/extended-input"
 import InputSelect from "@/components/extended-components/input-select"
 import type { ProductFormSchemaType } from "../schema"
+import useGetWarehouses from "@/pages/warehouse/hooks/use-get-warehouses"
 
 const SHIPPING_CLASS_OPTIONS = [
   { label: "Premium", value: "Premium" },
@@ -19,6 +22,28 @@ const WARRANTY_PERIOD_OPTIONS = [
 ]
 
 export function Step3InventoryShipping() {
+  const form = useFormContext<ProductFormSchemaType>()
+  const { data, isLoading, error } = useGetWarehouses()
+  const warehouses = data?.records ?? []
+  const activeWarehouses = warehouses.filter(
+    (warehouse) => warehouse.status === "ACTIVE"
+  )
+  const defaultWarehouses = activeWarehouses.filter(
+    (warehouse) => warehouse.isDefault
+  )
+  const defaultWarehouseId =
+    defaultWarehouses.length === 1 ? defaultWarehouses[0].id : ""
+
+  useEffect(() => {
+    if (
+      defaultWarehouseId &&
+      !form.getValues("warehouseId") &&
+      !form.getFieldState("warehouseId").isTouched
+    ) {
+      form.setValue("warehouseId", defaultWarehouseId)
+    }
+  }, [defaultWarehouseId, form])
+
   return (
     <div className="space-y-6">
       {/* Inventory Header */}
@@ -36,6 +61,42 @@ export function Step3InventoryShipping() {
           type="number"
           placeholder="10"
         />
+      </div>
+
+      <div>
+        <label
+          htmlFor="warehouseId"
+          className="mb-1 block text-sm font-normal text-tertiary-100"
+        >
+          Warehouse (Optional)
+        </label>
+        <select
+          id="warehouseId"
+          {...form.register("warehouseId")}
+          className="h-10 w-full rounded-md border border-[#D3D4D6] bg-[#D3D4D6]/20 px-3 text-sm text-tertiary-100 outline-none transition-colors focus:border-primary-400"
+        >
+          <option value="">No warehouse selected</option>
+          {warehouses.map((warehouse) => (
+            <option
+              key={warehouse.id}
+              value={warehouse.id}
+              disabled={warehouse.status !== "ACTIVE"}
+            >
+              {warehouse.name}
+              {warehouse.status !== "ACTIVE" ? " (Inactive)" : ""}
+            </option>
+          ))}
+        </select>
+        {isLoading && (
+          <p className="mt-1 text-xs text-tertiary-300">
+            Loading warehouses…
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="mt-1 text-xs text-destructive">
+            Warehouses could not be loaded. You can still submit without one.
+          </p>
+        )}
       </div>
 
       {/* Shipping Settings */}

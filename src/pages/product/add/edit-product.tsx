@@ -43,6 +43,7 @@ export default function EditProduct() {
       description: "",
       hasVariants: true,
       variants: [],
+      warehouseId: "",
       lowStockAlert: 10,
       weight: 0.35,
       shippingClass: "Standard",

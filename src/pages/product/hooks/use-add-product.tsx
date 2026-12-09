@@ -60,7 +60,11 @@ export const buildProductPayload = (
         price: variant.price,
         comparePrice: variant.price,
       },
-      stock: { quantity: variant.stock, reservedQuantity: 0 },
+      stock: {
+        warehouseId: "7ced14c0-3426-4a3d-aa87-a2e2ada96b62",
+        quantity: 10,
+        damagedQuantity: 0,
+      },
     })),
   }
 }
