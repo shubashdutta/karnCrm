@@ -166,20 +166,27 @@ import { UploadCloud } from "lucide-react"
 import { Label } from "../ui/label"
 import { cn } from "@/lib/utils"
 
-const ENV_IMAGE_BASE_URL = import.meta.env.VITE_BASE_API.replace(/\/+$/, "")
+const ENV_IMAGE_BASE_URL = (
+  import.meta.env.VITE_Image_BASE_URL ||
+  import.meta.env.VITE_BASE_API ||
+  "https://apikarnali.dome.com.np"
+)
+  .replace(/\/api\/v1\/?$/i, "")
+  .replace(/\/+$/, "")
+
+function stripApiVersion(value: string): string {
+  return value.trim().replace(/(\/api\/v1)(?=\/uploads\/|\/|$)/i, "")
+}
 
 function buildPreviewUrl(value: string): string {
-  const trimmed = value.trim()
-  if (!trimmed) return ""
+  const cleaned = stripApiVersion(value)
+  if (!cleaned) return ""
 
-  if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) {
-    return trimmed.replace(/\/api\/v1(?=\/uploads\/)/i, "")
+  if (/^(https?:\/\/|data:|blob:)/i.test(cleaned)) {
+    return cleaned
   }
 
-  const normalizedPath = trimmed
-    .replace(/^\/?api\/v1(?=\/uploads\/)/i, "")
-    .replace(/^\/?/, "/")
-
+  const normalizedPath = cleaned.startsWith("/") ? cleaned : `/${cleaned}`
   return `${ENV_IMAGE_BASE_URL}${normalizedPath}`
 }
 
@@ -271,7 +278,7 @@ export const InputUploadImage = <T extends FieldValues>({
 
               const url = await onUpload(selected)
 
-              field.onChange(url)
+              field.onChange(stripApiVersion(url))
             }
           } finally {
             setUploading(false)
