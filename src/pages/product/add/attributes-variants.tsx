@@ -22,7 +22,6 @@ export function Step2Variants() {
   console.log("current values:", form.watch())
 
   const hasVariants = form.watch("hasVariants")
-  const price = form.watch("variants.0.price")
 
   const attributeIds = (form.watch("attributes") ?? []) as string[]
 
@@ -168,14 +167,14 @@ export function Step2Variants() {
             attributeValueId,
           })),
           sku: `WA-${id.slice(0, 8)}`,
-          price: price || 89.99,
+          price: existing[0]?.price || 89.99,
           stock: 10,
           alertStock: 5,
         }
       )
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedAttributes, activeValueIds, hasVariants, price])
+  }, [selectedAttributes, activeValueIds, hasVariants])
 
   useEffect(() => {
     replace(generatedVariants)
