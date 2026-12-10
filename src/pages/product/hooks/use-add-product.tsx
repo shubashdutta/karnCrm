@@ -34,7 +34,7 @@ export const buildProductPayload = (
             alertStock: data.lowStockAlert,
           },
         ]
-  console.log("🚀 ~ buildProductPayload ~ sourceVariants:", sourceVariants)
+  // console.log("🚀 ~ buildProductPayload ~ sourceVariants:", sourceVariants)
 
   return {
     categoryId: data.categoryId,
