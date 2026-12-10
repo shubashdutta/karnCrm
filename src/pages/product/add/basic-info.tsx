@@ -9,6 +9,8 @@ import {
 import InputAsyncSelect from "@/components/extended-components/input-async-select"
 import uploadMultiImage from "@/hooks/use-upload-images"
 import { END_POINT } from "@/constant/end-point"
+import { useFormContext } from "react-hook-form"
+import HealthInfoSection from "../HealthInfoSection"
 
 interface Step1BasicInfoProps {
   /** Only set when editing an existing product — lets the category/brand
@@ -22,6 +24,9 @@ export function Step1BasicInfo({
   defaultCategory,
   defaultBrand,
 }: Step1BasicInfoProps) {
+  const form = useFormContext<ProductFormSchemaType>()
+  const isConsumable = form.watch("isConsumable")
+
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-bold text-gray-800">Basic Information</h2>
@@ -77,6 +82,46 @@ export function Step1BasicInfo({
           label="Description"
           placeholder="Enter product description"
         />
+
+        <div
+          className={`mt-5 rounded-xl border p-4 transition-colors ${
+            isConsumable
+              ? "border-emerald-300 bg-emerald-50/50"
+              : "border-gray-200 bg-white hover:border-emerald-200"
+          }`}
+        >
+          <label
+            htmlFor="is-consumable"
+            className="flex cursor-pointer items-start gap-3"
+          >
+            <input
+              id="is-consumable"
+              type="checkbox"
+              checked={isConsumable}
+              onChange={(e) =>
+                form.setValue("isConsumable", e.target.checked, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                })
+              }
+              className="mt-0.5 size-4 shrink-0 rounded accent-emerald-600"
+            />
+            <span>
+              <span className="block text-sm font-semibold text-gray-800">
+                Is this a food product?
+              </span>
+              <span className="mt-1 block text-xs text-gray-500">
+                Enable this to add nutritional information for the product.
+              </span>
+            </span>
+          </label>
+        </div>
+
+        {isConsumable && (
+          <div className="mt-4">
+            <HealthInfoSection />
+          </div>
+        )}
       </div>
     </div>
   )

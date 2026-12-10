@@ -14,6 +14,7 @@ const STEP_FIELDS: Record<ProductStep, (keyof ProductFormSchemaType)[]> = {
     "productImage",
     "shortDescription",
     "description",
+    "isConsumable",
   ],
   variants: ["hasVariants", "variants"],
   inventory: [

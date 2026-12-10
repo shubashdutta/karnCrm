@@ -44,6 +44,7 @@ export const buildProductPayload = (
     slug: data.slug,
     shortDescription: data.shortDescription,
     description: data.description,
+    isConsumable: data.isConsumable,
     featured: data.featured,
     hasVariants: data.hasVariants,
     newArrival: data.newArrival,

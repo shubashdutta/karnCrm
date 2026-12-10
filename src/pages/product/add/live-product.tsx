@@ -29,6 +29,7 @@ export default function AddProductWizard() {
       productImage: [],
       shortDescription: "Brief summary shown in product listings.",
       description: "",
+      isConsumable: false,
       hasVariants: true,
       variants: [],
       warehouseId: "",

@@ -40,6 +40,7 @@ interface ApiProduct {
   slug: string
   shortDescription: string
   description: string
+  isConsumable?: boolean
   featured: boolean
   hasVariants: boolean
   newArrival: boolean
@@ -124,6 +125,7 @@ export function mapProductToFormValues(
     productImage: product.productImage,
     shortDescription: product.shortDescription,
     description: product.description,
+    isConsumable: product.isConsumable ?? false,
     warehouseId:
       product.variants
         .map((variant) => variant.vendorListings[0]?.stocks?.[0]?.warehouseId)

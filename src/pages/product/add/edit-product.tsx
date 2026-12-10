@@ -41,6 +41,7 @@ export default function EditProduct() {
       productImage: [],
       shortDescription: "",
       description: "",
+      isConsumable: false,
       hasVariants: true,
       variants: [],
       warehouseId: "",
