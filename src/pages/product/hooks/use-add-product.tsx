@@ -8,7 +8,7 @@ import type { ProductFormSchemaType } from "../schema"
 import { uploadImages } from "@/hooks/use-upload-images"
 
 /**
- * Maps the wizard form state to the nested /products API shape.
+ * Maps the wizard form state to the /products API payload.
  *
  * The UI does not currently expose dedicated controls for a few API fields,
  * so we preserve the existing form and fill those values with safe defaults or
@@ -44,7 +44,7 @@ export const buildProductPayload = (
     slug: data.slug,
     shortDescription: data.shortDescription,
     description: data.description,
-    isConsumable: data.isConsumable,
+    // isConsumable: data.isConsumable,
     featured: data.featured,
     hasVariants: data.hasVariants,
     newArrival: data.newArrival,
@@ -56,13 +56,11 @@ export const buildProductPayload = (
       varientImage: [] as string[],
       isDefault: index === 0,
       attributes: variant.attributes,
-      vendorListing: {
-        sku: variant.sku,
-        price: variant.price,
-        comparePrice: variant.price,
-      },
+      sku: variant.sku,
+      price: variant.price,
+      comparePrice: variant.price,
       stock: {
-        warehouseId: "7ced14c0-3426-4a3d-aa87-a2e2ada96b62",
+        warehouseId: data.warehouseId,
         quantity: 10,
         damagedQuantity: 0,
         // not work
