@@ -1,5 +1,4 @@
 import type { IExpireProduct } from "./type"
-
 export const sampleExpireProducts: IExpireProduct[] = [
   {
     id: "expire-1",
