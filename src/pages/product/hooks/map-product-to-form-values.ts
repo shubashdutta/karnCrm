@@ -41,6 +41,7 @@ interface ApiProduct {
   shortDescription: string
   description: string
   isConsumable?: boolean
+  expiryAt?: string | null
   featured: boolean
   hasVariants: boolean
   newArrival: boolean
@@ -126,6 +127,7 @@ export function mapProductToFormValues(
     shortDescription: product.shortDescription,
     description: product.description,
     isConsumable: product.isConsumable ?? false,
+    expiryAt: product.expiryAt ? product.expiryAt.slice(0, 10) : "",
     warehouseId:
       product.variants
         .map((variant) => variant.vendorListings[0]?.stocks?.[0]?.warehouseId)

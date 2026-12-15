@@ -12,6 +12,7 @@ export interface IProduct {
   shortDescription: string
   description: string
   isConsumable?: boolean
+  expiryAt?: string | null
   featured: boolean
   hasVariants: boolean
   newArrival: boolean

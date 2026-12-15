@@ -34,6 +34,7 @@ export const ProductFormSchema = z.object({
   shortDescription: z.string().min(1, "Short description is required"),
   description: z.string().min(1, "Description is required"),
   isConsumable: z.boolean(),
+  expiryAt: z.string().optional(),
 
   // Step 2 — Attributes & variants
   attributes: z.any(),
@@ -87,7 +88,7 @@ export const EditProductBasicInfoSchema = z.object({
     .min(1, "Slug is required")
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   description: z.string().min(1, "Description is required").max(1000),
-  shortDescription: z.string().max(200).optional(),
+  shortDescription: z.string().max(200),
   featured: z.boolean().optional().default(false),
   newArrival: z.boolean().optional().default(false),
 })
