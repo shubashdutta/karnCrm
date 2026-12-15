@@ -14,7 +14,7 @@ const useLogout = () => {
 
   const logoutUser = async () => {
     const refreshToken = getCookie(REFRESH_TOKEN)
-    if (!refreshToken) throw new Error("No refresh token found")
+    if (!refreshToken) return null
 
     const response = await axiosInstance.post(END_POINT.AUTH.LOGOUT, {
       refresh: refreshToken,
@@ -27,17 +27,17 @@ const useLogout = () => {
     mutate: logout,
     isPending,
     error,
-  } = useMutation<IApiResponseType<null>, IApiErrorResponse, void>({
+  } = useMutation<IApiResponseType<null> | null, IApiErrorResponse, void>({
     mutationFn: logoutUser,
     onSuccess: (res) => {
       clearAllCookies()
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //@ts-ignore
-      toast.success(res.status || "Logged out successfully")
+      toast.success(res?.message || "Logged out successfully")
       navigate(PATH.auth.login)
     },
     onError: (err) => {
       handleApiError(err)
+      clearAllCookies()
+      navigate(PATH.auth.login)
     },
   })
 

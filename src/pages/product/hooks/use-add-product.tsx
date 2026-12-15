@@ -45,6 +45,7 @@ export const buildProductPayload = (
     shortDescription: data.shortDescription,
     description: data.description,
     // isConsumable: data.isConsumable,
+    expiryAt: data.expiryAt || null,
     featured: data.featured,
     hasVariants: data.hasVariants,
     newArrival: data.newArrival,

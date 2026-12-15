@@ -30,12 +30,23 @@ export function Step1BasicInfo({
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-bold text-gray-800">Basic Information</h2>
-      <div>
-        <InputField<ProductFormSchemaType>
-          name="productName"
-          label="Product Name *"
-          placeholder="Enter product name"
-        />
+      <div className="grid grid-cols-3 gap-4">
+        <div className="col-span-2">
+          <InputField<ProductFormSchemaType>
+            name="productName"
+            label="Product Name *"
+            placeholder="Enter product name"
+          />
+        </div>
+
+        <div className="col-span-1">
+          <InputField<ProductFormSchemaType>
+            name="expiryAt"
+            label="Expiry Date"
+            type="date"
+            isRequired={false}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -75,12 +86,14 @@ export function Step1BasicInfo({
           name="shortDescription"
           label="Short Description"
           placeholder="Brief summary shown in product listings"
+          isRequired
         />
 
         <InputTextarea<ProductFormSchemaType>
           name="description"
           label="Description"
           placeholder="Enter product description"
+          isRequired
         />
 
         <div

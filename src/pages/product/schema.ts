@@ -34,6 +34,7 @@ export const ProductFormSchema = z.object({
   shortDescription: z.string().min(1, "Short description is required"),
   description: z.string().min(1, "Description is required"),
   isConsumable: z.boolean(),
+  expiryAt: z.string().optional(),
 
   // Step 2 — Attributes & variants
   attributes: z.any(),
@@ -54,11 +55,23 @@ export const ProductFormSchema = z.object({
 
   // Step 3 — Inventory & shipping
   lowStockAlert: z.any(),
-  weight: z.number().min(0),
-  shippingClass: z.string().min(1),
-  length: z.number().min(0),
-  width: z.number().min(0),
-  height: z.number().min(0),
+  weight: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number({ message: "Weight is required" }).min(0, "Weight must be 0 or greater")
+  ),
+  shippingClass: z.string().min(1, "Shipping class is required"),
+  length: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number().min(0).optional()
+  ),
+  width: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number().min(0).optional()
+  ),
+  height: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number().min(0).optional()
+  ),
   returnPeriod: z.string().min(1),
   warrantyPeriod: z.string().min(1),
 
@@ -87,7 +100,7 @@ export const EditProductBasicInfoSchema = z.object({
     .min(1, "Slug is required")
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   description: z.string().min(1, "Description is required").max(1000),
-  shortDescription: z.string().max(200).optional(),
+  shortDescription: z.string().max(200),
   featured: z.boolean().optional().default(false),
   newArrival: z.boolean().optional().default(false),
 })
