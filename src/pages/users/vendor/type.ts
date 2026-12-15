@@ -1,20 +1,30 @@
 export interface IVendor {
   id: string
   businessName: string
-  email: string
-  phoneNo: string
+  businessEmail?: string
+  businessPhone?: string
   category: string
-  location: string
+  address?: string
+  logo?: string | null
   joinedDate: string
   status: "ACTIVE" | "INACTIVE"
-  documentType: "business" | "company"
-  businessRegistrationNo: string
-  permanentAccountNo: string
+  businessRegistrationNumber?: string
+  panNumber?: string
+  documents?: {
+    registrationCertificate?: string | null
+    panCard?: string | null
+  }
+  email?: string
+  phoneNo?: string
+  location?: string
+  documentType?: "business" | "company"
+  businessRegistrationNo?: string
+  permanentAccountNo?: string
   businessRegistrationDocument?: string | null
   panVatDocument?: string | null
   tinDocument?: string | null
-  bank: string
-  accountName: string
-  accountNumber: string
-  bankBranch: string
+  bank?: string
+  accountName?: string
+  accountNumber?: string
+  bankBranch?: string
 }

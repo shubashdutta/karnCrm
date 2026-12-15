@@ -6,28 +6,41 @@ import { END_POINT } from "@/constant/end-point"
 import { KEYS } from "@/constant/keys"
 import type { VendorFormSchemaType } from "../schema"
 import type { IVendor } from "../type"
+import uploadImage from "@/hooks/use-upload-image"
 
-const buildPayload = (data: VendorFormSchemaType) => {
-  const formData = new FormData()
-  Object.entries(data).forEach(([key, value]) => {
-    if (value instanceof File) {
-      formData.append(key, value)
-    } else if (value !== undefined && value !== null) {
-      formData.append(key, String(value))
-    }
-  })
-  return formData
+const resolveFileUrl = async (value: File | string) => {
+  return value instanceof File ? await uploadImage(value) : value
+}
+
+const buildPayload = async (data: VendorFormSchemaType) => {
+  const [logo, registrationCertificate, panCard] = await Promise.all([
+    resolveFileUrl(data.logo),
+    resolveFileUrl(data.documents.registrationCertificate),
+    resolveFileUrl(data.documents.panCard),
+  ])
+
+  return {
+    businessName: data.businessName,
+    businessEmail: data.businessEmail,
+    businessPhone: data.businessPhone,
+    category: data.category,
+    address: data.address,
+    logo,
+    businessRegistrationNumber: data.businessRegistrationNumber,
+    panNumber: data.panNumber,
+    documents: {
+      registrationCertificate,
+      panCard,
+    },
+  }
 }
 
 const useAddVendor = (onSuccess: () => void) => {
   const queryClient = useQueryClient()
 
   const addVendor = async (data: VendorFormSchemaType) => {
-    const response = await axiosInstance.post(
-      END_POINT.VENDOR.CREATE,
-      buildPayload(data),
-      { headers: { "Content-Type": "multipart/form-data" } }
-    )
+    const payload = await buildPayload(data)
+    const response = await axiosInstance.post(END_POINT.VENDOR.CREATE, payload)
     return response.data
   }
 

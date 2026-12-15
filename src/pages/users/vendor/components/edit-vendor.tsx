@@ -16,21 +16,24 @@ const EditVendor = ({ vendor, onClose }: EditVendorProps) => {
     resolver: zodResolver(VendorFormSchema),
     defaultValues: {
       businessName: vendor.businessName,
-      email: vendor.email,
-      phoneNo: vendor.phoneNo,
+      businessEmail: vendor.businessEmail ?? vendor.email ?? "",
+      businessPhone: vendor.businessPhone ?? vendor.phoneNo ?? "",
       category: vendor.category,
-      location: vendor.location,
-      businessRegistrationNo: vendor.businessRegistrationNo,
-      permanentAccountNo: vendor.permanentAccountNo,
-      documentType: vendor.documentType,
-      businessRegistrationDocument:
-        vendor.businessRegistrationDocument ?? undefined,
-      panVatDocument: vendor.panVatDocument ?? undefined,
-      tinDocument: vendor.tinDocument ?? undefined,
-      bank: vendor.bank,
-      accountName: vendor.accountName,
-      accountNumber: vendor.accountNumber,
-      bankBranch: vendor.bankBranch,
+      address: vendor.address ?? vendor.location ?? "",
+      logo: vendor.logo ?? undefined,
+      businessRegistrationNumber:
+        vendor.businessRegistrationNumber ??
+        vendor.businessRegistrationNo ??
+        "",
+      panNumber: vendor.panNumber ?? vendor.permanentAccountNo ?? "",
+      documents: {
+        registrationCertificate:
+          vendor.documents?.registrationCertificate ??
+          vendor.businessRegistrationDocument ??
+          undefined,
+        panCard:
+          vendor.documents?.panCard ?? vendor.panVatDocument ?? undefined,
+      },
     },
   })
 
