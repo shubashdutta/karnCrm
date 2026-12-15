@@ -19,6 +19,7 @@ const STEP_FIELDS: Record<ProductStep, (keyof ProductFormSchemaType)[]> = {
   variants: ["hasVariants", "variants"],
   inventory: [
     "lowStockAlert",
+    "warehouseId",
     "weight",
     "shippingClass",
     "length",

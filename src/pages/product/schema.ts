@@ -47,7 +47,7 @@ export const ProductFormSchema = z.object({
   // ),
   hasVariants: z.boolean(),
   variants: z.array(VariantSchema),
-  warehouseId: z.string().optional(),
+  warehouseId: z.string().min(1, "Warehouse is required"),
 
   attributeValuePool: z.record(z.string(), z.array(z.string())).optional(),
   attributeValueActive: z.record(z.string(), z.array(z.string())).optional(),
