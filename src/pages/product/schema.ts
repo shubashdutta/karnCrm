@@ -55,23 +55,48 @@ export const ProductFormSchema = z.object({
 
   // Step 3 — Inventory & shipping
   lowStockAlert: z.any(),
-  weight: z.preprocess(
-    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
-    z.number({ message: "Weight is required" }).min(0, "Weight must be 0 or greater")
-  ),
+  weight: z
+    .union([z.number(), z.string()])
+    .optional()
+    .refine(
+      (val) => {
+        if (val === undefined || val === "") return false
+        const num = Number(val)
+        return !Number.isNaN(num) && num >= 0
+      },
+      { message: "Weight is required" }
+    ),
   shippingClass: z.string().min(1, "Shipping class is required"),
-  length: z.preprocess(
-    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
-    z.number().min(0).optional()
-  ),
-  width: z.preprocess(
-    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
-    z.number().min(0).optional()
-  ),
-  height: z.preprocess(
-    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
-    z.number().min(0).optional()
-  ),
+  length: z
+    .union([z.number(), z.string()])
+    .optional()
+    .refine(
+      (val) =>
+        val === undefined ||
+        val === "" ||
+        (!Number.isNaN(Number(val)) && Number(val) >= 0),
+      { message: "Length must be 0 or greater" }
+    ),
+  width: z
+    .union([z.number(), z.string()])
+    .optional()
+    .refine(
+      (val) =>
+        val === undefined ||
+        val === "" ||
+        (!Number.isNaN(Number(val)) && Number(val) >= 0),
+      { message: "Width must be 0 or greater" }
+    ),
+  height: z
+    .union([z.number(), z.string()])
+    .optional()
+    .refine(
+      (val) =>
+        val === undefined ||
+        val === "" ||
+        (!Number.isNaN(Number(val)) && Number(val) >= 0),
+      { message: "Height must be 0 or greater" }
+    ),
   returnPeriod: z.string().min(1),
   warrantyPeriod: z.string().min(1),
 

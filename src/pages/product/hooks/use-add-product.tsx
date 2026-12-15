@@ -53,7 +53,7 @@ export const buildProductPayload = (
     variants: sourceVariants.map((variant, index) => ({
       barcode: variant.sku,
       manufacturerSku: variant.sku,
-      weight: data.weight,
+      weight: Number(data.weight ?? 0),
       varientImage: [] as string[],
       isDefault: index === 0,
       attributes: variant.attributes,
