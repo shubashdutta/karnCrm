@@ -71,6 +71,12 @@ export const SidebarData: SidebarSection[] = [
         path: PATH.attributes,
       },
       {
+        id: 25,
+        title: "Warehouse",
+        icon: <House />,
+        path: PATH.warehouse,
+      },
+      {
         id: 22,
         title: "Product Management",
         icon: <Box />,
@@ -83,13 +89,6 @@ export const SidebarData: SidebarSection[] = [
             path: PATH.product.expireProduct,
           },
         ],
-      },
-
-      {
-        id: 25,
-        title: "Warehouse",
-        icon: <House />,
-        path: PATH.warehouse,
       },
     ],
   },

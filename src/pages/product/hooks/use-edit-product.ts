@@ -29,10 +29,8 @@ const useEditProduct = (onSuccess: () => void) => {
 
     const uploadedImageUrls = [...alreadyUploaded, ...newlyUploadedUrls]
 
-    // NOTE: assumes UPDATE accepts the same nested shape CREATE does — the
-    // one difference I can actually see (vendorListing singular vs the GET
-    // response's vendorListings plural) is unconfirmed either way. Verify
-    // against the backend if this 400s.
+    // UPDATE shares the payload mapper with CREATE; confirm the endpoint
+    // accepts the same payload contract.
     const response = await axiosInstance.put(
       END_POINT.PRODUCT.UPDATE.replace(":id", id ?? ""),
       buildProductPayload(data, uploadedImageUrls)

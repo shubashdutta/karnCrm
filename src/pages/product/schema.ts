@@ -33,6 +33,7 @@ export const ProductFormSchema = z.object({
     .min(1, "At least one product image is required"),
   shortDescription: z.string().min(1, "Short description is required"),
   description: z.string().min(1, "Description is required"),
+  isConsumable: z.boolean(),
 
   // Step 2 — Attributes & variants
   attributes: z.any(),
@@ -46,7 +47,7 @@ export const ProductFormSchema = z.object({
   // ),
   hasVariants: z.boolean(),
   variants: z.array(VariantSchema),
-  warehouseId: z.string().optional(),
+  warehouseId: z.string().min(1, "Warehouse is required"),
 
   attributeValuePool: z.record(z.string(), z.array(z.string())).optional(),
   attributeValueActive: z.record(z.string(), z.array(z.string())).optional(),

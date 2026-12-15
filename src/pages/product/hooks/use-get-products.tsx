@@ -3,8 +3,18 @@ import { useSearchParams } from "react-router-dom"
 import axiosInstance from "@/lib/axios-instance"
 import { END_POINT } from "@/constant/end-point"
 import { KEYS } from "@/constant/keys"
-import type { IApiResponseType } from "@/lib/type"
 import type { IProduct } from "../type"
+
+interface ProductListResponse {
+  data?: {
+    data?: IProduct[]
+    meta?: {
+      limit: number
+      hasNext: boolean
+      nextCursor: string | null
+    }
+  }
+}
 
 const useGetProducts = () => {
   const [searchParams] = useSearchParams()
@@ -15,7 +25,7 @@ const useGetProducts = () => {
   const perPage = searchParams.get("perPage") ?? "10"
 
   const getProducts = async () => {
-    const response = await axiosInstance.get<IApiResponseType<IProduct[]>>(
+    const response = await axiosInstance.get<ProductListResponse>(
       END_POINT.PRODUCT.LIST,
       {
         params: {
@@ -35,10 +45,8 @@ const useGetProducts = () => {
   })
 
   return {
-    products: data?.data?.records ?? [],
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    //@ts-ignore
-    paginationData: data?.pagination,
+    products: data?.data?.data ?? [],
+    paginationData: data?.data?.meta ?? null,
     isLoading: isLoading || isFetching,
     error,
   }

@@ -29,28 +29,25 @@ const TableWithPagination = <T,>({
   onRowSelectionChange,
 }: ITableWithPaginationProps<T>) => {
   return (
-    console.log("paginationData", paginationData),
-    (
-      <div className="space-y-4">
-        <BaseTable<T, unknown>
-          message={message}
-          data={data}
-          isLoading={isLoading}
-          columns={columns}
-          getRowId={getRowId}
-          rowSelection={rowSelection}
-          onRowSelectionChange={onRowSelectionChange}
-        />
+    <div className="space-y-4">
+      <BaseTable<T, unknown>
+        message={message}
+        data={data}
+        isLoading={isLoading}
+        columns={columns}
+        getRowId={getRowId}
+        rowSelection={rowSelection}
+        onRowSelectionChange={onRowSelectionChange}
+      />
 
-        {paginationData?.totalRecords ? (
-          <Pagination
-            currentPage={paginationData.currentPage}
-            totalCount={paginationData.totalRecords}
-            totalPages={paginationData.totalPages}
-          />
-        ) : null}
-      </div>
-    )
+      {paginationData?.totalRecords ? (
+        <Pagination
+          currentPage={paginationData.currentPage}
+          totalCount={paginationData.totalRecords}
+          totalPages={paginationData.totalPages}
+        />
+      ) : null}
+    </div>
   )
 }
 

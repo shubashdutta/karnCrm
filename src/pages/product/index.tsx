@@ -29,6 +29,7 @@ const ProductList = () => {
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
   const { products, paginationData, isLoading } = useGetProducts()
+
   // const sampleProducts: IProduct[] = [
   //   {
   //     id: "1",

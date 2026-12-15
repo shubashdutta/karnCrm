@@ -9,7 +9,7 @@ const AUTH_ENDPOINT = {
 }
 
 const PRODUCT_ENDPOINT = {
-  LIST: "/product",
+  LIST: "/product/v2",
   CREATE: "/product",
   DETAIL: "/product/:id",
   UPDATE: "/product/:id",

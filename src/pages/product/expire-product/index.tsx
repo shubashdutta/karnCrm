@@ -21,6 +21,7 @@ const breadcrumbTrail = [
 
 const ExpireProduct = () => {
   const columns = useExpireProductColumns()
+  // console.log("🚀 ~ ExpireProduct ~ columns:", columns)
   const { search, handleSearch } = useSearch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})

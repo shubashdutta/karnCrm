@@ -33,6 +33,7 @@ export function Step3InventoryShipping() {
   )
   const defaultWarehouseId =
     defaultWarehouses.length === 1 ? defaultWarehouses[0].id : ""
+  const warehouseError = form.formState.errors.warehouseId?.message
 
   useEffect(() => {
     if (
@@ -40,9 +41,11 @@ export function Step3InventoryShipping() {
       !form.getValues("warehouseId") &&
       !form.getFieldState("warehouseId").isTouched
     ) {
-      form.setValue("warehouseId", defaultWarehouseId)
+      form.setValue("warehouseId", defaultWarehouseId, {
+        shouldValidate: Boolean(warehouseError),
+      })
     }
-  }, [defaultWarehouseId, form])
+  }, [defaultWarehouseId, form, warehouseError])
 
   return (
     <div className="space-y-6">
@@ -68,14 +71,18 @@ export function Step3InventoryShipping() {
           htmlFor="warehouseId"
           className="mb-1 block text-sm font-normal text-tertiary-100"
         >
-          Warehouse (Optional)
+          Warehouse <span className="text-destructive">*</span>
         </label>
         <select
           id="warehouseId"
+          required
+          aria-invalid={Boolean(warehouseError)}
           {...form.register("warehouseId")}
-          className="h-10 w-full rounded-md border border-[#D3D4D6] bg-[#D3D4D6]/20 px-3 text-sm text-tertiary-100 outline-none transition-colors focus:border-primary-400"
+          className={`h-10 w-full rounded-md border bg-[#D3D4D6]/20 px-3 text-sm text-tertiary-100 outline-none transition-colors focus:border-primary-400 ${
+            warehouseError ? "border-destructive" : "border-[#D3D4D6]"
+          }`}
         >
-          <option value="">No warehouse selected</option>
+          <option value="">Select a warehouse</option>
           {warehouses.map((warehouse) => (
             <option
               key={warehouse.id}
@@ -87,6 +94,11 @@ export function Step3InventoryShipping() {
             </option>
           ))}
         </select>
+        {warehouseError && (
+          <p role="alert" className="mt-1 text-xs text-destructive">
+            {warehouseError}
+          </p>
+        )}
         {isLoading && (
           <p className="mt-1 text-xs text-tertiary-300">
             Loading warehouses…
@@ -94,7 +106,7 @@ export function Step3InventoryShipping() {
         )}
         {error && (
           <p role="alert" className="mt-1 text-xs text-destructive">
-            Warehouses could not be loaded. You can still submit without one.
+            Warehouses could not be loaded. Please try again.
           </p>
         )}
       </div>

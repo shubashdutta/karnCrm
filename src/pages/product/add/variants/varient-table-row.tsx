@@ -75,12 +75,15 @@ export function VariantTableRow({
 
       <td className="px-3 py-3">
         <div className="relative flex items-center">
-          <span className="absolute left-3 text-xs text-gray-400">Rs.</span>
+          <span className="pointer-events-none absolute left-3 text-xs text-gray-400">
+            Rs.
+          </span>
           <input
             type="number"
+            min={0}
             step="0.01"
             {...form.register(`variants.${index}.price`, {
-              valueAsNumber: true,
+              setValueAs: (v) => (v === "" ? undefined : Number(v)),
             })}
             className="w-28 rounded-xl border border-gray-100 bg-[#f8f9fa] py-2 pr-3 pl-9 text-xs font-medium text-gray-700 transition-colors outline-none focus:border-[#8a3fd1]"
           />

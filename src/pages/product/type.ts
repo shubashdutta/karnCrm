@@ -11,6 +11,7 @@ export interface IProduct {
   slug: string
   shortDescription: string
   description: string
+  isConsumable?: boolean
   featured: boolean
   hasVariants: boolean
   newArrival: boolean

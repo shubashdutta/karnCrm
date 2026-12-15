@@ -40,19 +40,31 @@ export const useProductColumns = (): ColumnDef<IProduct>[] => {
     {
       header: "Name/Brand",
       accessorKey: "name",
-      cell: ({ row }) => (
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gray-100">
-            <ImageIcon className="h-4 w-4 text-tertiary-300" />
+      cell: ({ row }) => {
+        const productImage = row.original.productImage?.[0]
+
+        return (
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-100">
+              {productImage ? (
+                <img
+                  src={productImage}
+                  alt={row.original.name || "Product"}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <ImageIcon className="h-4 w-4 text-tertiary-300" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-medium text-tertiary-200">
+                {row.original.name}
+              </p>
+              <p className="text-primary-400">{row.original.brand?.name}</p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <p className="truncate font-medium text-tertiary-200">
-              {row.original.name}
-            </p>
-            <p className="text-primary-400">{row.original.brand?.name}</p>
-          </div>
-        </div>
-      ),
+        )
+      },
     },
     {
       header: "Owner/Category",
@@ -90,40 +102,41 @@ export const useProductColumns = (): ColumnDef<IProduct>[] => {
     {
       header: "Price Details",
       accessorKey: "price",
-      cell: ({ row }) => (
-        <div className="space-y-1 pl-2">
-          <div className="flex flex-col border-l-2 border-primary-400 pl-2 text-tertiary-300">
-            <p>Price </p>
-            <span className="font-semibold text-tertiary-100">
-              NPR. {row.original.variants[0]?.vendorListings[0]?.price ?? 0}
-            </span>
-          </div>
-          {row.original.variants[0]?.vendorListings[0]?.comparePrice ? (
-            <div className="border-l-2 border-destructive pl-2 text-tertiary-300">
-              Discount{" "}
-              <span className="font-semibold text-[#DFB300]">
-                {row.original.variants[0]?.vendorListings[0]?.comparePrice
-                  ? Math.round(
-                      ((parseFloat(
-                        row.original.variants[0]?.vendorListings[0]
-                          ?.comparePrice
-                      ) -
-                        parseFloat(
-                          row.original.variants[0]?.vendorListings[0]?.price
-                        )) /
-                        parseFloat(
-                          row.original.variants[0]?.vendorListings[0]
-                            ?.comparePrice
-                        )) *
-                        100
-                    )
-                  : 0}
-                %
+      cell: ({ row }) => {
+        const variant = row.original.variants?.[0]
+        const vendorListing = variant?.vendorListings?.[0]
+        const parsedPrice = Number.parseFloat(vendorListing?.price ?? "0")
+        const parsedComparePrice = Number.parseFloat(
+          vendorListing?.comparePrice ?? "0"
+        )
+        const price = Number.isFinite(parsedPrice) ? parsedPrice : 0
+        const comparePrice = Number.isFinite(parsedComparePrice)
+          ? parsedComparePrice
+          : 0
+        const discount =
+          comparePrice > 0
+            ? Math.round(((comparePrice - price) / comparePrice) * 100)
+            : 0
+
+        return (
+          <div className="space-y-1 pl-2">
+            <div className="flex flex-col border-l-2 border-primary-400 pl-2 text-tertiary-300">
+              <p>Price </p>
+              <span className="font-semibold text-tertiary-100">
+                NPR. {price}
               </span>
             </div>
-          ) : null}
-        </div>
-      ),
+            {comparePrice > 0 ? (
+              <div className="border-l-2 border-destructive pl-2 text-tertiary-300">
+                Discount{" "}
+                <span className="font-semibold text-[#DFB300]">
+                  {discount}%
+                </span>
+              </div>
+            ) : null}
+          </div>
+        )
+      },
     },
     {
       header: "INFO",
