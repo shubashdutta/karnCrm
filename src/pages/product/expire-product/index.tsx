@@ -97,7 +97,7 @@ import TableWithPagination from "@/components/shared/table-with-pagination"
 import useDisclosure from "@/hooks/use-disclosure"
 import useSearch from "@/hooks/use-search"
 import { useExpireProductColumns } from "./columns"
-import type { IExpireProduct } from "./data"
+import type { IExpireProduct } from "./type"
 import SharedBulkActionMenu from "@/components/shared/bulk-action-menu"
 import { useGetExpryProductList } from "../hooks/expiryProduct.hook"
 
