@@ -86,12 +86,14 @@ export function Step1BasicInfo({
           name="shortDescription"
           label="Short Description"
           placeholder="Brief summary shown in product listings"
+          isRequired
         />
 
         <InputTextarea<ProductFormSchemaType>
           name="description"
           label="Description"
           placeholder="Enter product description"
+          isRequired
         />
 
         <div

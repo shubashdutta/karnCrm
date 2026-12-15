@@ -18,12 +18,12 @@ const PrivateRouteWrapper = ({ children }: { children?: React.ReactNode }) => {
 
   // If user is not logged in, navigate to the login page
   if (!isLoggedIn) {
-    return <Navigate to={PATH.auth.login} />
+    return <Navigate to={PATH.auth.login} replace />
   }
 
   // If user is logged in and tries to access root `/`, redirect them to dashboard
   if (window.location.pathname === "/") {
-    window.location.replace(PATH.dashboard.dashboard)
+    return <Navigate to={PATH.dashboard.dashboard} replace />
   }
 
   // Render children (protected content) if authenticated

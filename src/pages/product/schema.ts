@@ -55,11 +55,23 @@ export const ProductFormSchema = z.object({
 
   // Step 3 — Inventory & shipping
   lowStockAlert: z.any(),
-  weight: z.number().min(0),
-  shippingClass: z.string().min(1),
-  length: z.number().min(0),
-  width: z.number().min(0),
-  height: z.number().min(0),
+  weight: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number({ message: "Weight is required" }).min(0, "Weight must be 0 or greater")
+  ),
+  shippingClass: z.string().min(1, "Shipping class is required"),
+  length: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number().min(0).optional()
+  ),
+  width: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number().min(0).optional()
+  ),
+  height: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z.number().min(0).optional()
+  ),
   returnPeriod: z.string().min(1),
   warrantyPeriod: z.string().min(1),
 

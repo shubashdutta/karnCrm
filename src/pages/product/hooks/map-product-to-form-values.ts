@@ -145,11 +145,11 @@ export function mapProductToFormValues(
     lowStockAlert: 10,
     weight: product.variants[0]?.weight
       ? Number(product.variants[0].weight)
-      : 0.35,
-    shippingClass: "Standard",
-    length: 24,
-    width: 24,
-    height: 24,
+      : undefined,
+    shippingClass: "",
+    length: undefined,
+    width: undefined,
+    height: undefined,
     returnPeriod: "7 Days",
     warrantyPeriod: "1 Year",
 

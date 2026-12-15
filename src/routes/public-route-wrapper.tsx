@@ -14,7 +14,11 @@ const PublicRouteWrapper = () => {
   const isLoggedIn = !!getCookie(ACCESS_TOKEN);
 
   // If logged in, redirect to dashboard; otherwise render the public route's children
-  return isLoggedIn ? <Navigate to={PATH.dashboard.dashboard} /> : <Outlet />;
+  return isLoggedIn ? (
+    <Navigate to={PATH.dashboard.dashboard} replace />
+  ) : (
+    <Outlet />
+  );
 };
 
 export default PublicRouteWrapper;

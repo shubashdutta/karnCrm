@@ -11,6 +11,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useNavigate } from "react-router-dom"
 import { Separator } from "@/components/ui/separator"
+import useLogout from "./hooks/use-logout"
 
 interface HeaderProps {
   sidebarExpanded: boolean
@@ -18,7 +19,7 @@ interface HeaderProps {
 }
 
 const Header = ({ sidebarExpanded, onToggleSidebar }: HeaderProps) => {
-  // const { logout } = useLogout();
+  const { logout, isPending } = useLogout()
   const [isFullscreen, setIsFullscreen] = useState(
     Boolean(document.fullscreenElement)
   )
@@ -122,8 +123,11 @@ const Header = ({ sidebarExpanded, onToggleSidebar }: HeaderProps) => {
 
                 <Separator className="my-2 bg-tertiary-50" />
 
-                <div onClick={() => {}}>
-                  <MenuItem icon={<LogOut size={16} />} label="Logout" />
+                <div onClick={() => !isPending && logout()}>
+                  <MenuItem
+                    icon={<LogOut size={16} />}
+                    label={isPending ? "Logging out..." : "Logout"}
+                  />
                 </div>
               </div>
             </DropdownMenuContent>

@@ -11,7 +11,13 @@ export const setCookie = ({
   cookieName: string;
   value: string;
 }) => {
+  if (!value || value === "undefined" || value === "null") {
+    Cookies.remove(cookieName, { path: "/" });
+    return;
+  }
+
   Cookies.set(cookieName, value, {
+    path: "/",
     // httpOnly: true,
     // secure: process.env.NODE_ENV === "production",
     // sameSite: "Strict",
@@ -22,13 +28,20 @@ export const setCookie = ({
 /**
  * Removes a specific cookie by name.
  */
-export const removeCookie = (cookieName: string) => Cookies.remove(cookieName);
+export const removeCookie = (cookieName: string) =>
+  Cookies.remove(cookieName, { path: "/" });
 
 /**
  * Retrieves the value of a specific cookie by name.
 
  */
-export const getCookie = (cookieName: string) => Cookies.get(cookieName);
+export const getCookie = (cookieName: string) => {
+  const value = Cookies.get(cookieName);
+  if (!value || value === "undefined" || value === "null") {
+    return undefined;
+  }
+  return value;
+};
 
 /**
  * Clears all authentication-related cookies.
