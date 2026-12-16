@@ -1,7 +1,7 @@
 import VendorStatusBadge from "./vendor-status-badge"
 import type { IVendor } from "../type"
 
-const Field = ({ label, value }: { label: string; value: string }) => (
+const Field = ({ label, value }: { label: string; value?: string }) => (
   <div>
     <p className="mb-1 text-xs font-medium tracking-wide text-tertiary-300 uppercase">
       {label}
