@@ -1,11 +1,10 @@
 import { UserX, UserCheck } from "lucide-react"
 import ExtendedDialog from "@/components/extended-components/extended-dialog"
-import ConfirmationModal from "@/components/shared/confirmation-modal"
 import useDisclosure from "@/hooks/use-disclosure"
-import useChangeVendorStatus from "../hooks/use-change-vendor-status"
 import ViewVendor from "./view-vendor"
 import type { IVendor } from "../type"
 import EditVendor from "./edit-vendor"
+import VendorUser from "../VendorUser"
 import RowActions from "@/components/shared/row-actions"
 
 const ACTION_CLASSES = {
@@ -20,12 +19,8 @@ const CellAction = ({ vendor }: { vendor: IVendor }) => {
   const viewModal = useDisclosure()
   const editModal = useDisclosure()
   const statusModal = useDisclosure()
-  const { changeStatus, isPending } = useChangeVendorStatus({
-    onSuccess: statusModal.close,
-  })
 
   const isActive = vendor.status === "ACTIVE"
-  const nextStatus = isActive ? "INACTIVE" : "ACTIVE"
 
   return (
     <>
@@ -67,18 +62,13 @@ const CellAction = ({ vendor }: { vendor: IVendor }) => {
         <ViewVendor vendor={vendor} />
       </ExtendedDialog>
 
-      <ConfirmationModal
+      <ExtendedDialog
         open={statusModal.isOpen}
-        onClose={statusModal.close}
-        title={isActive ? "Block vendor" : "Unblock vendor"}
-        description={`Are you sure you want to ${
-          isActive ? "block" : "unblock"
-        } "${vendor.businessName}"?`}
-        confirmText={isActive ? "Block" : "Unblock"}
-        confirmVariant={isActive ? "destructive" : "primary"}
-        loading={isPending}
-        onConfirm={() => changeStatus({ id: vendor.id, status: nextStatus })}
-      />
+        onOpenChange={statusModal.set}
+        title="Vendor User"
+      >
+        <VendorUser vendorId={vendor.id} onClose={statusModal.close} />
+      </ExtendedDialog>
     </>
   )
 }

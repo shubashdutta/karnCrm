@@ -6,6 +6,7 @@ export interface IVendor {
   category: string
   address?: string
   logo?: string | null
+  createdAt?: string
   joinedDate: string
   status: "ACTIVE" | "INACTIVE"
   businessRegistrationNumber?: string
