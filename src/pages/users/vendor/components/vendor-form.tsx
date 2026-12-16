@@ -1,15 +1,9 @@
 import type { ReactNode } from "react"
-import { useFormContext } from "react-hook-form"
-import { IdCard, Landmark, ShieldCheck } from "lucide-react"
+import { IdCard, ShieldCheck } from "lucide-react"
 import { InputField } from "@/components/extended-components/extended-input"
 import InputSelect from "@/components/extended-components/input-select"
-import { InputDocument } from "@/components/extended-components/input-document"
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-} from "@/components/ui/tabs"
+import { InputUploadImage } from "@/components/extended-components/input-upload-image"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { VENDOR_CATEGORY_OPTIONS } from "../constant"
 import type { VendorFormSchemaType } from "../schema"
 
@@ -48,9 +42,6 @@ const FormSection = ({
 )
 
 export const VendorForm = () => {
-  const form = useFormContext<VendorFormSchemaType>()
-  const documentType = form.watch("documentType")
-
   return (
     <div className="space-y-5">
       <FormSection
@@ -68,14 +59,14 @@ export const VendorForm = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <InputField<VendorFormSchemaType>
-              name="email"
-              label="Email"
-              placeholder="Email"
+              name="businessEmail"
+              label="Business Email"
+              placeholder="demovendor@email.com"
             />
             <InputField<VendorFormSchemaType>
-              name="phoneNo"
-              label="Phone No."
-              placeholder="Phone No."
+              name="businessPhone"
+              label="Business Phone"
+              placeholder="9876245367"
             />
           </div>
 
@@ -87,22 +78,22 @@ export const VendorForm = () => {
               options={VENDOR_CATEGORY_OPTIONS}
             />
             <InputField<VendorFormSchemaType>
-              name="location"
-              label="Location"
-              placeholder="e.g. Kathmandu"
+              name="address"
+              label="Address"
+              placeholder="e.g. Naxal, Nepal"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <InputField<VendorFormSchemaType>
-              name="businessRegistrationNo"
-              label="Business Registration no."
-              placeholder="Business Registration no."
+              name="businessRegistrationNumber"
+              label="Business Registration Number"
+              placeholder="Business Registration Number"
             />
             <InputField<VendorFormSchemaType>
-              name="permanentAccountNo"
-              label="Permanent Account No."
-              placeholder="Permanent Account No."
+              name="panNumber"
+              label="PAN Number"
+              placeholder="PAN Number"
             />
           </div>
         </div>
@@ -118,44 +109,37 @@ export const VendorForm = () => {
             <p className="mb-2 text-sm font-normal text-tertiary-100">
               Upload Business Documents
             </p>
-            <Tabs
-              value={documentType}
-              onValueChange={(value) =>
-                form.setValue(
-                  "documentType",
-                  value as VendorFormSchemaType["documentType"]
-                )
-              }
-            >
+            <Tabs defaultValue="business">
               <TabsList>
                 <TabsTrigger value="business">Business</TabsTrigger>
-                <TabsTrigger value="company">Company</TabsTrigger>
+                {/* <TabsTrigger value="company">Company</TabsTrigger> */}
               </TabsList>
-              <TabsContent value={documentType} />
+              <TabsContent value="business" />
             </Tabs>
           </div>
+          <div>
+            <p className="mb-1.5 text-sm font-normal text-tertiary-100">
+              Business Logo <span className="text-destructive">*</span>
+            </p>
+            <InputUploadImage<VendorFormSchemaType> name="logo" />
+          </div>
 
           <div>
             <p className="mb-1.5 text-sm font-normal text-tertiary-100">
-              Business Registration Document{" "}
+              Registration Certificate{" "}
               <span className="text-destructive">*</span>
             </p>
-            <InputDocument<VendorFormSchemaType>
-              name="businessRegistrationDocument"
-            />
+            <InputUploadImage<VendorFormSchemaType> name="documents.registrationCertificate" />
           </div>
 
           <div>
             <p className="mb-1.5 text-sm font-normal text-tertiary-100">
-              PAN/VAT document
+              PAN Card <span className="text-destructive">*</span>
             </p>
-            <p className="mb-1.5 text-xs text-tertiary-300">
-              PAN/VAT Document <span className="text-destructive">*</span>
-            </p>
-            <InputDocument<VendorFormSchemaType> name="panVatDocument" />
+            <InputUploadImage<VendorFormSchemaType> name="documents.panCard" />
           </div>
 
-          <div>
+          {/* <div>
             <p className="mb-1.5 text-sm font-normal text-tertiary-100">
               Tax Identification Number (TIN)
             </p>
@@ -163,11 +147,11 @@ export const VendorForm = () => {
               TIN Document <span className="text-destructive">*</span>
             </p>
             <InputDocument<VendorFormSchemaType> name="tinDocument" />
-          </div>
+          </div> */}
         </div>
       </FormSection>
 
-      <FormSection
+      {/* <FormSection
         icon={<Landmark className="h-4 w-4" />}
         title="Bank Verification Info"
         subtitle="Bank account details for settlements"
@@ -199,7 +183,7 @@ export const VendorForm = () => {
             />
           </div>
         </div>
-      </FormSection>
+      </FormSection> */}
     </div>
   )
 }

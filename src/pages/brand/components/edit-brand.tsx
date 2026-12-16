@@ -25,12 +25,17 @@ const EditBrand = ({ brand, onClose }: EditBrandProps) => {
   })
 
   const { step, isBasicStep, nextStep, previousStep } = useBrandStep(form)
-  
+
   const { editBrand, isPending } = useEditBrand(brand, () => {
     form.reset()
     onClose()
   })
   const handleSubmit = (data: BrandFormSchemaType) => {
+    if (isBasicStep) {
+      void nextStep()
+      return
+    }
+
     editBrand(data)
   }
 
@@ -38,11 +43,11 @@ const EditBrand = ({ brand, onClose }: EditBrandProps) => {
     <ExtendedForm
       form={form}
       onSubmit={handleSubmit}
-      onClick={nextStep}
+      onClick={isBasicStep ? nextStep : form.handleSubmit(handleSubmit)}
       onClose={isBasicStep ? onClose : previousStep}
       submitText={isBasicStep ? "Next" : "Update"}
       cancelText={isBasicStep ? "Cancel" : "Back"}
-      submitBtnType={isBasicStep ? "button" : "submit"}
+      submitBtnType="button"
       isSubmitting={!isBasicStep && isPending}
     >
       <BrandForm step={step} />

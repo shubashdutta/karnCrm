@@ -24,6 +24,7 @@ const Vendor = () => {
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
 
   const { vendors, isLoading } = useGetVendors()
+  console.log("🚀 ~ Vendor ~ vendors:", vendors)
   // const vendors = sampleVendors
   // const isLoading = false
 
@@ -64,7 +65,7 @@ const Vendor = () => {
       <TableWithPagination
         message="No vendors found"
         //@ts-ignore
-        data={vendors?.data?.records ?? []}
+        data={vendors?.records ?? []}
         isLoading={isLoading}
         columns={columns}
         getRowId={(row) => row.id}

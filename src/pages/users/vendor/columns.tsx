@@ -2,6 +2,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 import { Checkbox } from "@/components/ui/checkbox"
 import CellAction from "./components/cell-action"
 import VendorStatusBadge from "./components/vendor-status-badge"
+import { formatDateTimeToShort } from "@/utils/format-date"
 import type { IVendor } from "./type"
 
 export const useVendorColumns = (): ColumnDef<IVendor>[] => {
@@ -48,11 +49,11 @@ export const useVendorColumns = (): ColumnDef<IVendor>[] => {
     },
     {
       header: "Email",
-      accessorKey: "email",
+      accessorKey: "businessEmail",
     },
     {
       header: "Phone No.",
-      accessorKey: "phoneNo",
+      accessorKey: "businessPhone",
     },
     {
       header: "Category",
@@ -60,11 +61,15 @@ export const useVendorColumns = (): ColumnDef<IVendor>[] => {
     },
     {
       header: "Location",
-      accessorKey: "location",
+      accessorKey: "address",
     },
     {
       header: "Joined Date",
-      accessorKey: "joinedDate",
+      accessorKey: "createdAt",
+      cell: ({ row }) => {
+        const date = row.original.createdAt ?? row.original.joinedDate
+        return date ? formatDateTimeToShort(date) : "-"
+      },
     },
     {
       id: "status",
